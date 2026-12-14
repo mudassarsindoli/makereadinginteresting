@@ -4,7 +4,7 @@ export default function PageGrid({ numPages, checkpoints, currentPage, onOpenPag
   return (
     <div
       className="grid gap-1.5 p-4"
-      style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(2.5rem, 2.5rem))' }}
+      style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(2.5rem, 1fr))' }}
     >
       {Array.from({ length: numPages }, (_, i) => i + 1).map((pageNumber) => (
         <PageThumbnail

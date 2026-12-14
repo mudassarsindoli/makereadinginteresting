@@ -138,7 +138,7 @@ export default function App() {
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <img src="/logo.png" alt="" className="h-7 w-7 shrink-0 rounded-md" />
           <h1 className="label-caps shrink-0 text-gray-600 dark:text-gray-300">
-            MakeReadingInteresting
+            MRINT
           </h1>
           {fileName && (
             <span className="hidden min-w-0 truncate text-sm text-gray-400 sm:inline dark:text-gray-500">
@@ -148,7 +148,7 @@ export default function App() {
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
           {pdfDoc && (
             <button
               onClick={reset}

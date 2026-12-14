@@ -109,59 +109,59 @@ export default function PageViewer({
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-black/90">
-      <div className="m-1.5 mb-0 flex items-center justify-between gap-1 rounded-xl bg-slate-800/90 px-1.5 py-1 text-gray-100 shadow-xl backdrop-blur sm:m-4 sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3">
-        <div className="flex items-center gap-0.5 sm:gap-2">
+      <div className="m-1.5 mb-0 flex items-center justify-between gap-1 rounded-xl bg-slate-800/90 px-1.5 py-1.5 text-gray-100 shadow-xl backdrop-blur sm:m-4 sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3">
+        <div className="flex items-center gap-1 sm:gap-2">
           <button
             onClick={onClose}
-            className="rounded-full p-1 hover:bg-white/10 sm:p-2"
+            className="rounded-full p-2 hover:bg-white/10"
             title="Close"
           >
-            <X className="h-4 w-4 sm:h-5 sm:w-5" />
+            <X className="h-5 w-5" />
           </button>
           <span className="label-caps text-[10px] text-gray-300 sm:text-xs">
             {pageNumber}/{numPages}
           </span>
         </div>
 
-        <div className="flex items-center gap-0 sm:gap-1">
+        <div className="flex items-center gap-0.5 sm:gap-1">
           <button
             onClick={zoomOut}
-            className="rounded-full p-1 hover:bg-white/10 sm:p-2"
+            className="rounded-full p-2 hover:bg-white/10"
             title="Zoom out"
           >
-            <ZoomOut className="h-4 w-4 sm:h-5 sm:w-5" />
+            <ZoomOut className="h-5 w-5" />
           </button>
           <span className="hidden w-12 text-center text-sm tabular-nums sm:inline">
             {Math.round(scale * 100)}%
           </span>
           <button
             onClick={zoomIn}
-            className="rounded-full p-1 hover:bg-white/10 sm:p-2"
+            className="rounded-full p-2 hover:bg-white/10"
             title="Zoom in"
           >
-            <ZoomIn className="h-4 w-4 sm:h-5 sm:w-5" />
+            <ZoomIn className="h-5 w-5" />
           </button>
           <button
             onClick={() => fitToScreen()}
-            className="rounded-full p-1 hover:bg-white/10 sm:p-2"
+            className="rounded-full p-2 hover:bg-white/10"
             title="Fit to screen"
           >
-            <Maximize className="h-4 w-4 sm:h-5 sm:w-5" />
+            <Maximize className="h-5 w-5" />
           </button>
           <button
             onClick={rotate}
-            className="rounded-full p-1 hover:bg-white/10 sm:p-2"
+            className="rounded-full p-2 hover:bg-white/10"
             title="Rotate"
           >
-            <RotateCw className="h-4 w-4 sm:h-5 sm:w-5" />
+            <RotateCw className="h-5 w-5" />
           </button>
           <button
             onClick={() => onToggleCheckpoint(pageNumber)}
-            className={`rounded-full p-1 hover:bg-white/10 sm:p-2 ${isCheckpoint ? "text-amber-400" : ""}`}
+            className={`rounded-full p-2 hover:bg-white/10 ${isCheckpoint ? "text-amber-400" : ""}`}
             title="Mark checkpoint"
           >
             <Bookmark
-              className={`h-4 w-4 sm:h-5 sm:w-5 ${isCheckpoint ? "fill-amber-400" : ""}`}
+              className={`h-5 w-5 ${isCheckpoint ? "fill-amber-400" : ""}`}
             />
           </button>
         </div>
