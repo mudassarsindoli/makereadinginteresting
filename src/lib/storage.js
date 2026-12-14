@@ -2,6 +2,7 @@ const DB_NAME = 'reading-companion'
 const STORE = 'files'
 const FILE_KEY = 'last-pdf'
 const META_KEY = 'reading-companion:meta'
+const VIEWER_KEY = 'reading-companion:viewer'
 
 function openDb() {
   return new Promise((resolve, reject) => {
@@ -59,4 +60,18 @@ export function loadMeta() {
 
 export function clearMeta() {
   localStorage.removeItem(META_KEY)
+}
+
+// The reader's last-chosen zoom/rotation in the page viewer, kept separate
+// from `meta` so it survives independently of the current PDF/checkpoints.
+export function saveViewerSettings(settings) {
+  localStorage.setItem(VIEWER_KEY, JSON.stringify(settings))
+}
+
+export function loadViewerSettings() {
+  try {
+    return JSON.parse(localStorage.getItem(VIEWER_KEY))
+  } catch {
+    return null
+  }
 }

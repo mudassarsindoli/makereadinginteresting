@@ -10,6 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { renderPageToCanvas } from "../lib/pdf";
+import { loadViewerSettings, saveViewerSettings } from "../lib/storage";
 
 const MIN_SCALE = 0.25;
 const MAX_SCALE = 4;
@@ -38,9 +39,20 @@ export default function PageViewer({
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const previousPageRef = useRef(pageNumber);
-  const [scale, setScale] = useState(getDefaultScale);
-  const [rotation, setRotation] = useState(() => (isMobileViewport() ? 90 : 0));
+  const [scale, setScale] = useState(
+    () => loadViewerSettings()?.scale ?? getDefaultScale(),
+  );
+  const [rotation, setRotation] = useState(() => {
+    const saved = loadViewerSettings()?.rotation;
+    return saved ?? (isMobileViewport() ? 90 : 0);
+  });
   const [loading, setLoading] = useState(true);
+
+  // Remember whatever zoom/rotation the reader last set, so it survives
+  // page turns and app restarts instead of snapping back to the default.
+  useEffect(() => {
+    saveViewerSettings({ scale, rotation });
+  }, [scale, rotation]);
 
   const fitToScreen = useCallback(
     async (rotationOverride = rotation) => {
@@ -61,12 +73,15 @@ export default function PageViewer({
   // On mobile every page defaults to landscape at a fixed 114% zoom —
   // portrait pages read small and cramped on a phone. Desktop instead keeps
   // whatever zoom level the reader is already at constant across pages.
+  // Either way, a zoom/rotation the reader has deliberately set is saved and
+  // takes over as that default instead of being reset on the next page.
   useEffect(() => {
+    const saved = loadViewerSettings();
     if (isMobileViewport()) {
-      setRotation(90);
-      setScale(MOBILE_DEFAULT_SCALE);
+      setRotation(saved?.rotation ?? 90);
+      setScale(saved?.scale ?? MOBILE_DEFAULT_SCALE);
     } else {
-      setRotation(0);
+      setRotation(saved?.rotation ?? 0);
     }
     // Only snap back to the top of the page when moving forward — paging
     // backward keeps whatever scroll position the reader was at.
